@@ -1,0 +1,52 @@
+{
+  "name": "Reply",
+  "type": "object",
+  "properties": {
+    "thread_id": {
+      "type": "string",
+      "title": "Thread"
+    },
+    "body": {
+      "type": "string",
+      "title": "Reply"
+    },
+    "author_name": {
+      "type": "string",
+      "title": "Author"
+    }
+  },
+  "required": [
+    "thread_id",
+    "body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
